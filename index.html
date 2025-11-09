@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conta.SoftwarePro - Software Contable a Medida en Bolivia</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. Variables de Color y Configuración Global */
+        :root {
+            --color-black: #121212;
+            --color-dark-gray: #1E1E1E;
+            --color-yellow: #FDE047; /* Amarillo vibrante */
+            --color-white: #FFFFFF;
+            --color-light-gray: #F0F0F0;
+            --color-text-secondary: #AAAAAA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            line-height: 1.6;
+        }
+
+        /* 2. Clases Utilitarias (Contenedor y Botones) */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        h1, h2, h3, h4 {
+            line-height: 1.3;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--color-white);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-yellow);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.75rem;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--color-yellow);
+            color: var(--color-black);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(253, 224, 71, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-yellow);
+            border: 2px solid var(--color-yellow);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-yellow);
+            color: var(--color-black);
+        }
+
+        /* 3. Barra de Navegación (Header) */
+        header {
+            background-color: var(--color-black);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Estilo JS: Header "pegajoso" */
+        header.sticky {
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-white);
+        }
+
+        .logo span {
+            color: var(--color-yellow);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        nav li {
+            margin-left: 2rem;
+        }
+
+        nav a {
+            color: var(--color-light-gray);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--color-yellow);
+        }
+
+        nav .btn {
+            margin-left: 2rem;
+        }
+
+        /* 4. Sección Hero */
+        #hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background-color: var(--color-black);
+        }
+
+        #hero .container {
+            max-width: 800px;
+        }
+
+        #hero h1 {
+            margin-bottom: 1rem;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        #hero .hero-cta .btn {
+            margin: 0.5rem;
+        }
+
+        /* 5. Sección Soluciones */
+        #solutions {
+            background-color: var(--color-dark-gray);
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .solution-card {
+            background-color: var(--color-black);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-yellow);
+            transition: transform 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .solution-card h3 {
+            color: var(--color-yellow);
+        }
+
+        .solution-card p {
+            font-size: 0.95rem;
+        }
+
+        /* 6. Sección Beneficios (Por qué nosotros) */
+        #benefits {
+            background-color: var(--color-black);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        #benefits ul {
+            list-style: none;
+        }
+
+        #benefits li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .benefit-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: var(--color-yellow);
+            font-weight: bold;
+        }
+
+        .benefit-text h4 {
+            font-size: 1.2rem;
+            color: var(--color-white);
+            margin-bottom: 0.25rem;
+        }
+
+        .benefit-text p {
+            font-size: 0.95rem;
+        }
+        
+        /* Imagen de marcador de posición */
+        .benefits-image {
+            background-color: var(--color-dark-gray);
+            border: 2px solid var(--color-yellow);
+            height: 400px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: var(--color-text-secondary);
+        }
+
+
+        /* 7. Sección Testimonios */
+        #testimonials {
+            background-color: var(--color-yellow);
+            color: var(--color-black);
+        }
+
+        #testimonials h2 {
+            color: var(--color-black);
+        }
+
+        blockquote {
+            font-size: 1.5rem;
+            font-style: italic;
+            font-weight: 500;
+            max-width: 800px;
+            margin: 0 auto 1rem auto;
+            position: relative;
+        }
+
+        blockquote::before {
+            content: '“';
+            font-size: 5rem;
+            position: absolute;
+            left: -2rem;
+            top: -2rem;
+            opacity: 0.2;
+        }
+
+        cite {
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        /* 8. Sección Final CTA (Llamada a la Acción) */
+        #cta {
+            background-color: var(--color-dark-gray);
+            text-align: center;
+        }
+
+        #cta .container {
+            max-width: 700px;
+        }
+
+        #cta h2 {
+            font-size: 3rem;
+        }
+
+        #cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        #cta .btn-primary {
+            font-size: 1.2rem;
+            padding: 1rem 2.5rem;
+        }
+
+        /* 9. Footer (Pie de Página) */
+        footer {
+            background-color: var(--color-black);
+            padding: 4rem 0 2rem 0;
+            color: var(--color-text-secondary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-grid h4 {
+            color: var(--color-white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-grid ul {
+            list-style: none;
+        }
+
+        .footer-grid li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-grid a {
+            color: var(--color-text-secondary);
+            transition: color 0.3s;
+        }
+
+        .footer-grid a:hover {
+            color: var(--color-yellow);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+        }
+
+        /* 10. Responsividad (Móvil) */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            section { padding: 4rem 0; }
+
+            /* Ocultar menú de navegación en móvil (para esta demo) */
+            nav ul {
+                display: none; 
+            }
+            /* En un proyecto real, aquí iría un menú "hamburguesa" */
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-image {
+                /* Ocultar la imagen en móvil y mostrarla más arriba */
+                grid-row: 1; 
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="navbar">
+        <div class="container">
+            <a href="#" class="logo">Conta.<span>SoftwarePro</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#solutions">Soluciones</a></li>
+                    <li><a href="#benefits">Nosotros</a></li>
+                    <li><a href="#testimonials">Clientes</a></li>
+                    <li><a href="#cta" class="btn btn-primary">Cotizar Ahora</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="hero">
+            <div class="container">
+                <h1>Transforma tu Contabilidad.<br>Desarrollamos el Software que Bolivia Exige.</h1>
+                <p>Deja de adaptar tu empresa a un software genérico. Creamos sistemas de inventario, RRHH y auditoría 100% a medida, centrados en la normativa boliviana y en tu crecimiento.</p>
+                <div class="hero-cta">
+                    <a href="#cta" class="btn btn-primary">Solicita una Asesoría Gratuita</a>
+                    <a href="#solutions" class="btn btn-secondary">Ver Nuestras Soluciones</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="solutions">
+            <div class="container">
+                <h2>Soluciones de Alto Impacto para tu Empresa</h2>
+                <div class="solutions-grid">
+                    
+                    <div class="solution-card">
+                        <div class="card-icon">📦</div>
+                        <h3>Sistemas de Inventario y Costos</h3>
+                        <p>Control de stock en tiempo real, múltiples almacenes, y métodos de valoración (PEPS, UEPS, Ponderado) adaptados a la normativa boliviana. Conoce tu rentabilidad por producto.</p>
+                    </div>
+
+                    <div class="solution-card">
+                        <div class="card-icon">👥</div>
+                        <h3>Gestión de RRHH y Planillas</h3>
+                        <p>Automatiza planillas de sueldos, cálculo de aportes (AFPs, CNS), generación de finiquitos y cumplimiento total con el Ministerio de Trabajo.</p>
+                    </div>
+                    
+                    <div class="solution-card">
+                        <div class="card-icon">🔍</div>
+                        <h3>Sistemas de Auditoría y Control</h3>
+                        <p>Herramientas de auditoría interna, trazabilidad completa de operaciones (logs) y generación de reportes de cumplimiento para una gestión transparente.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="benefits">
+            <div class="container">
+                <h2>No solo creamos software. Creamos Ventajas Competitivas.</h2>
+                <div class="benefits-grid">
+                    <ul>
+                        <li>
+                            <div class="benefit-icon">💡</div>
+                            <div class="benefit-text">
+                                <h4>100% Intuitivo</h4>
+                                <p>Diseñamos interfaces limpias (UI/UX) que tu equipo amará usar. Menos capacitación, más productividad.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="benefit-icon">🇧🇴</div>
+                            <div class="benefit-text">
+                                <h4>Hecho para Bolivia</h4>
+                                <p>Nuestros sistemas nacen cumpliendo las normativas del SIN, AEMP y el Ministerio de Trabajo. Olvídate de las "adaptaciones".</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="benefit-icon">🚀</div>
+                            <div class="benefit-text">
+                                <h4>Escalable y Moderno</h4>
+                                <p>Usamos tecnología de punta. Tu software crecerá al mismo ritmo que tu empresa, sin volverse obsoleto.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="benefit-icon">🤝</div>
+                            <div class="benefit-text">
+                                <h4>Soporte Real (y Local)</h4>
+                                <p>Estamos en Bolivia. Habla directamente con los desarrolladores, no con un ticket de soporte en el extranjero.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="benefits-image">
+                        [Imagen de un dashboard de software moderno]
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h2>Empresas Bolivianas que Confían en Nosotros</h2>
+                <blockquote>
+                    "El sistema de inventarios que desarrolló Conta.SoftwarePro nos ahorró incontables horas y redujo nuestras pérdidas por mermas en un 25%. El soporte es inmediato."
+                </blockquote>
+                <cite>– Gerente de Logística, Empresa Ejemplo S.R.L.</cite>
+            </div>
+        </section>
+
+        <section id="cta">
+            <div class="container">
+                <h2>¿Listo para Digitalizar tu Gestión?</h2>
+                <p>Deja que nuestros expertos analicen tus procesos actuales y te muestren (sin costo) cómo un software a medida puede optimizar tu operación.</p>
+                <a href="mailto:hola@conta.softwarepro.bo" class="btn btn-primary">Quiero mi Asesoría Gratuita Ahora</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="logo">Conta.<span>SoftwarePro</span></a>
+                    <p style="font-size: 0.9rem; margin-top: 1rem;">Software contable a medida en Bolivia.</p>
+                </div>
+                <div>
+                    <h4>Soluciones</h4>
+                    <ul>
+                        <li><a href="#solutions">Inventarios y Costos</a></li>
+                        <li><a href="#solutions">Recursos Humanos</a></li>
+                        <li><a href="#solutions">Auditoría y Control</a></li>
+                        <li><a href="#solutions">Desarrollo a Medida</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>hola@conta.softwarepro.bo</li>
+                        <li>+591 7XX XXXXX</li>
+                        <li>Santa Cruz / La Paz, Bolivia</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2025 Conta.SoftwarePro. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        window.onscroll = function() { stickyHeader(); };
+
+        var header = document.getElementById("navbar");
+        var sticky = header.offsetTop;
+
+        function stickyHeader() {
+            if (window.pageYOffset > 50) { // Añade la clase después de 50px de scroll
+                header.classList.add("sticky");
+            } else {
+                header.classList.remove("sticky");
+            }
+        }
+    </script>
+
+</body>
+</html>
